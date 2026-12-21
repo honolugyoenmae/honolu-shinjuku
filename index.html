@@ -344,6 +344,17 @@ img {
   box-shadow: 0 8px 18px rgba(0,0,0,.18);
 }
 
+.badge.status-open {
+  background: #146c43;
+  color: #fff;
+}
+
+.badge.status-closed {
+  background: #2b2624;
+  color: #ffe8b3;
+  border: 1px solid rgba(255,255,255,.35);
+}
+
 .hero-actions {
   display: flex;
   justify-content: center;
@@ -729,6 +740,68 @@ img {
 }
 
 /* Access */
+.hours-heading-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.hours-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 900;
+}
+
+.hours-status-pill.is-open {
+  background: #e6f6ec;
+  color: #146c43;
+  border: 1px solid #a8dfc0;
+}
+
+.hours-status-pill.is-closed {
+  background: #fff4dc;
+  color: #7a4b00;
+  border: 1px solid #edd093;
+}
+
+.address-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.copy-btn {
+  border: 1px solid var(--border);
+  background: #fff8f2;
+  color: var(--dark);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  transition: .18s;
+}
+
+.copy-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.copy-btn.copied {
+  background: #146c43;
+  border-color: #146c43;
+  color: #fff;
+}
+
 .info-list p {
   margin: 14px 0;
 }
@@ -926,6 +999,7 @@ img {
     </p>
 
     <div class="hero-badges">
+      <span class="badge status-closed" id="heroStatusBadge" aria-live="polite">🕒 Checking JST status...</span>
       <span class="badge" data-i18n="badge_halal">✅ 100% HALAL CERTIFIED</span>
       <span class="badge" data-i18n="badge_prayer">🕌 PRAYER ROOM AVAILABLE</span>
       <span class="badge" data-i18n="badge_station">🚃 1 MIN FROM STATION</span>
@@ -1031,8 +1105,20 @@ img {
       〒160-0022 東京都新宿区新宿1丁目31-3 ダイアパレス新宿1丁目 B1階
     </p>
 
-    <p>
-      <strong data-i18n="hours_label">Opening Hours</strong>:<br>
+    <div class="address-copy-row">
+      <button type="button" class="copy-btn" data-copy-address="〒160-0022 東京都新宿区新宿1丁目31-3 ダイアパレス新宿1丁目 B1階" data-i18n="copy_address_ja">
+        📋 Copy JP Address
+      </button>
+      <button type="button" class="copy-btn" data-copy-address="B1F, Dia Palace Shinjuku 1-chome, 1-31-3 Shinjuku, Shinjuku-ku, Tokyo 160-0022" data-i18n="copy_address_en">
+        📋 Copy EN Address
+      </button>
+    </div>
+
+    <div class="hours-heading-row" style="margin-top:16px;">
+      <strong data-i18n="hours_label">Opening Hours</strong>
+      <span class="hours-status-pill is-closed" id="hoursStatusPill" aria-live="polite">🕒 JST</span>
+    </div>
+    <p style="margin-top:4px;">
       Lunch: 11:30 - 15:00 (L.O. 14:30)<br>
       Dinner: 17:00 - 21:30 (L.O. 20:30)<br>
       <span data-i18n="hours_note">Open daily, except New Year holidays.</span>
@@ -1125,6 +1211,14 @@ const translations = {
     sns_title:"Follow Our Social Media!",
     access_title:"Shop Information & Access",
     address_label:"Address",
+    copy_address_ja:"📋 Copy JP Address",
+    copy_address_en:"📋 Copy EN Address",
+    copied_label:"✅ Copied",
+    status_open_lunch:"🟢 OPEN NOW · Lunch (until 15:00 JST)",
+    status_open_dinner:"🟢 OPEN NOW · Dinner (until 21:30 JST)",
+    status_prep_lunch:"🕒 PREPARING · Opens 11:30 JST",
+    status_prep_dinner:"🕒 PREPARING · Dinner 17:00 JST",
+    status_closed_night:"🕒 CLOSED · Opens 11:30 JST",
     hours_label:"Opening Hours",
     hours_note:"Open daily, except New Year holidays.",
     seats_label:"Seats",
@@ -1164,6 +1258,14 @@ const translations = {
     sns_title:"SNSで最新情報をチェック！",
     access_title:"店舗情報・アクセス",
     address_label:"住所",
+    copy_address_ja:"📋 日本語住所をコピー",
+    copy_address_en:"📋 英語住所をコピー",
+    copied_label:"✅ コピーしました",
+    status_open_lunch:"🟢 営業中（ランチ 15:00まで / JST）",
+    status_open_dinner:"🟢 営業中（ディナー 21:30まで / JST）",
+    status_prep_lunch:"🕒 準備中（11:30開店 / JST）",
+    status_prep_dinner:"🕒 準備中（ディナー 17:00開店 / JST）",
+    status_closed_night:"🕒 本日の営業終了（11:30開店 / JST）",
     hours_label:"営業時間",
     hours_note:"年中無休、年末年始を除く。",
     seats_label:"座席数",
@@ -1203,6 +1305,14 @@ const translations = {
     sns_title:"Ikuti Media Sosial Kami!",
     access_title:"Informasi Toko & Akses",
     address_label:"Alamat",
+    copy_address_ja:"📋 Salin Alamat JP",
+    copy_address_en:"📋 Salin Alamat EN",
+    copied_label:"✅ Tersalin",
+    status_open_lunch:"🟢 BUKA · Makan Siang (s.d. 15:00 JST)",
+    status_open_dinner:"🟢 BUKA · Makan Malam (s.d. 21:30 JST)",
+    status_prep_lunch:"🕒 PERSIAPAN · Buka 11:30 JST",
+    status_prep_dinner:"🕒 PERSIAPAN · Makan Malam 17:00 JST",
+    status_closed_night:"🕒 TUTUP · Buka 11:30 JST",
     hours_label:"Jam Operasional",
     hours_note:"Buka setiap hari, kecuali libur Tahun Baru.",
     seats_label:"Tempat Duduk",
@@ -1316,6 +1426,107 @@ function escapeHtml(value) {
   });
 }
 
+function getJstMinutes(now = new Date()) {
+  const formatter = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Tokyo",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  });
+  const parts = formatter.formatToParts(now);
+  const hour = Number((parts.find(p => p.type === "hour") || {}).value || 0);
+  const minute = Number((parts.find(p => p.type === "minute") || {}).value || 0);
+  return hour * 60 + minute;
+}
+
+function updateBusinessStatus() {
+  const dict = translations[currentLang] || translations.en;
+  const mins = getJstMinutes();
+  const lunchStart = 11 * 60 + 30;
+  const lunchEnd = 15 * 60;
+  const dinnerStart = 17 * 60;
+  const dinnerEnd = 21 * 60 + 30;
+
+  let isOpen = false;
+  let labelKey = "status_closed_night";
+
+  if (mins >= lunchStart && mins < lunchEnd) {
+    isOpen = true;
+    labelKey = "status_open_lunch";
+  } else if (mins >= dinnerStart && mins < dinnerEnd) {
+    isOpen = true;
+    labelKey = "status_open_dinner";
+  } else if (mins < lunchStart) {
+    labelKey = "status_prep_lunch";
+  } else if (mins < dinnerStart) {
+    labelKey = "status_prep_dinner";
+  }
+
+  const label = dict[labelKey] || dict.status_closed_night;
+
+  const heroBadge = document.getElementById("heroStatusBadge");
+  if (heroBadge) {
+    heroBadge.textContent = label;
+    heroBadge.classList.toggle("status-open", isOpen);
+    heroBadge.classList.toggle("status-closed", !isOpen);
+  }
+
+  const pill = document.getElementById("hoursStatusPill");
+  if (pill) {
+    pill.textContent = label;
+    pill.classList.toggle("is-open", isOpen);
+    pill.classList.toggle("is-closed", !isOpen);
+  }
+}
+
+function copyText(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise(function(resolve, reject) {
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      if (ok) resolve();
+      else reject(new Error("execCommand copy failed"));
+    } catch (err) {
+      reject(err);
+    }
+  });
+}
+
+function setupAddressCopyButtons() {
+  const dict = translations[currentLang] || translations.en;
+  document.querySelectorAll("[data-copy-address]").forEach(function(btn) {
+    if (btn.dataset.copyBound) return;
+    btn.dataset.copyBound = "true";
+
+    btn.addEventListener("click", function() {
+      const address = btn.getAttribute("data-copy-address") || "";
+      const originalKey = btn.getAttribute("data-i18n");
+      copyText(address).then(function() {
+        const activeDict = translations[currentLang] || translations.en;
+        btn.textContent = activeDict.copied_label;
+        btn.classList.add("copied");
+        window.setTimeout(function() {
+          const latestDict = translations[currentLang] || translations.en;
+          btn.textContent = latestDict[originalKey] || btn.textContent;
+          btn.classList.remove("copied");
+        }, 1800);
+      }).catch(function() {
+        btn.textContent = dict.copy_address_ja;
+      });
+    });
+  });
+}
+
 function applyTranslations() {
   const dict = translations[currentLang] || translations.en;
 
@@ -1327,6 +1538,7 @@ function applyTranslations() {
   });
 
   document.documentElement.lang = currentLang;
+  updateBusinessStatus();
 }
 
 function renderTabs() {
@@ -1414,7 +1626,9 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   });
 
+  setupAddressCopyButtons();
   setLanguage(currentLang);
+  window.setInterval(updateBusinessStatus, 60000);
 });
 </script>
   
