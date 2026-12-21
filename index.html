@@ -120,6 +120,8 @@
   --shadow: 0 14px 36px rgba(60, 30, 10, 0.12);
   --shadow-soft: 0 6px 18px rgba(60, 30, 10, 0.07);
   --radius: 20px;
+  --header-height-desktop: 72px;
+  --header-height-mobile: 60px;
 }
 
 * {
@@ -168,7 +170,8 @@ img {
 .header-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 15px 16px 13px;
+  min-height: var(--header-height-desktop);
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -240,6 +243,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
   filter: saturate(1.08) contrast(1.05);
   transform: scale(1.03);
 }
@@ -384,6 +388,10 @@ img {
   box-shadow: var(--shadow-soft);
 }
 
+#menu {
+  scroll-margin-top: calc(var(--header-height-desktop) + 12px);
+}
+
 .section-title {
   position: relative;
   margin: 0 0 20px;
@@ -470,6 +478,7 @@ img {
   width: 100%;
   height: 210px;
   object-fit: cover;
+  object-position: center center;
   border-radius: 11px;
   background: #faf7f3;
 }
@@ -487,6 +496,7 @@ img {
 .cert-img {
   width: 190px;
   max-width: 100%;
+  margin: 0 auto;
   border-radius: 11px;
   background: #fff;
   box-shadow: var(--shadow-soft);
@@ -505,7 +515,7 @@ img {
 
 .menu-tabs {
   position: sticky;
-  top: 72px;
+  top: var(--header-height-desktop);
   z-index: 900;
   display: flex;
   gap: 8px;
@@ -548,7 +558,8 @@ img {
   border-color: var(--primary);
   box-shadow: 0 6px 14px rgba(170,20,20,.24);
 }
-  /* Menu cards */
+
+/* Menu cards */
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -558,7 +569,7 @@ img {
 .menu-card {
   position: relative;
   overflow: hidden;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: 18px;
   box-shadow: 0 6px 18px rgba(0,0,0,.05);
@@ -571,6 +582,7 @@ img {
 
 .menu-card:hover {
   transform: translateY(-4px);
+  border-color: rgba(170,20,20,.22);
   box-shadow: var(--shadow);
 }
 
@@ -600,22 +612,26 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 .menu-img-wrap img {
   width: 100%;
   max-width: 210px;
   height: 185px;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center center;
   border-radius: 16px;
-  background: #f2eee8;
+  background: #ffffff;
+  padding: 8px;
   box-shadow: 0 6px 16px rgba(0,0,0,.08);
 }
 
 .menu-card.ramen .menu-img-wrap img {
-  border-radius: 50%;
   width: 205px;
   height: 205px;
+  border-radius: 50%;
+  padding: 6px;
   border: 4px solid #f3ece5;
 }
 
@@ -688,6 +704,10 @@ img {
 .sns-btn:hover,
 .map-btn:hover {
   transform: translateY(-2px);
+}
+
+.sns-btn:hover {
+  background-color: var(--primary-dark);
 }
 
 .sns-instagram {
@@ -778,7 +798,8 @@ img {
 
 @media (max-width: 700px) {
   .header-inner {
-    padding: 12px 12px;
+    min-height: var(--header-height-mobile);
+    padding: 10px 12px;
   }
 
   .logo-wrap strong {
@@ -807,8 +828,12 @@ img {
     padding: 22px 16px;
   }
 
+  #menu {
+    scroll-margin-top: calc(var(--header-height-mobile) + 10px);
+  }
+
   .menu-tabs {
-    top: 0;
+    top: var(--header-height-mobile);
   }
 
   .menu-grid {
@@ -856,65 +881,6 @@ img {
     padding: 7px 12px;
   }
 }
- /* ===== Final image alignment fix ===== */
-.menu-img-wrap {
-  background: #faf7f3;
-  min-height: 218px;
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.menu-img-wrap img {
-  width: 100%;
-  max-width: 210px;
-  height: 185px;
-  object-fit: contain !important;
-  object-position: center center;
-  border-radius: 16px;
-  background: #ffffff;
-  padding: 8px;
-  box-shadow: 0 6px 16px rgba(0,0,0,.08);
-}
-
-.menu-card.ramen .menu-img-wrap img {
-  width: 205px;
-  height: 205px;
-  object-fit: contain !important;
-  object-position: center center;
-  border-radius: 50%;
-  background: #ffffff;
-  padding: 6px;
-  border: 4px solid #f3ece5;
-}
-
-.hero-bg-grid img {
-  object-position: center center;
-}
-
-.gallery-img {
-  object-position: center center;
-}
-
-@media (max-width: 700px) {
-  .menu-img-wrap {
-    min-height: 170px;
-    padding: 12px;
-  }
-
-  .menu-img-wrap img {
-    height: 138px;
-    object-fit: contain !important;
-  }
-
-  .menu-card.ramen .menu-img-wrap img {
-    width: 145px;
-    height: 145px;
-    object-fit: contain !important;
-  }
-} 
 </style>
 </head>
 
@@ -928,9 +894,9 @@ img {
     </a>
 
     <nav class="lang-switcher" aria-label="Language switcher">
-      <button class="lang-btn active" type="button" data-lang-btn="en">EN</button>
-      <button class="lang-btn" type="button" data-lang-btn="ja">JA</button>
-      <button class="lang-btn" type="button" data-lang-btn="id">ID</button>
+      <button class="lang-btn active" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button class="lang-btn" type="button" data-lang-btn="ja" aria-pressed="false">JA</button>
+      <button class="lang-btn" type="button" data-lang-btn="id" aria-pressed="false">ID</button>
     </nav>
   </div>
 </header>
@@ -1104,28 +1070,28 @@ img {
 </footer>
 
 <div class="bottom-cta">
-  <a href="tel:0353577664">
+  <a href="tel:0353577664" aria-label="Call Menya Honolu">
     <span class="icon">📞</span>
     <span data-i18n="cta_call">Call</span>
   </a>
 
-  <a href="https://maps.google.com/?q=Menya+Honolu+Shinjuku+Gyoenmae" target="_blank" rel="noopener noreferrer">
+  <a href="https://maps.google.com/?q=Menya+Honolu+Shinjuku+Gyoenmae" target="_blank" rel="noopener noreferrer" aria-label="Open Google Maps">
     <span class="icon">📍</span>
     <span data-i18n="cta_map">Map</span>
   </a>
 
-  <a href="#menu">
+  <a href="#menu" aria-label="View Menu">
     <span class="icon">🍜</span>
     <span data-i18n="cta_menu">Menu</span>
   </a>
 
-  <a href="https://www.instagram.com/honolu_shinjukugyoen?igsh=MTEwZTJnZmlsMXNmcQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">
+  <a href="https://www.instagram.com/honolu_shinjukugyoen?igsh=MTEwZTJnZmlsMXNmcQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
     <span class="icon">📱</span>
     Instagram
   </a>
 </div>
 
-  <script>
+<script>
 const translations = {
   en: {
     hero_eyebrow:"100% Halal Certified",
@@ -1312,7 +1278,23 @@ const menuItems = [
   {cat:"souvenir", img:"Photoroom_20260117_180852.jpeg", name:{en:"Honolu Instant Ramen 30 pcs", ja:"帆のるインスタントラーメン 30個", id:"Ramen Instan Honolu 30 pcs"}, price:"¥7,800"}
 ];
 
-let currentLang = localStorage.getItem("honoluLang") || "en";
+function readSavedLang() {
+  try {
+    return localStorage.getItem("honoluLang") || "en";
+  } catch (e) {
+    return "en";
+  }
+}
+
+function writeSavedLang(lang) {
+  try {
+    localStorage.setItem("honoluLang", lang);
+  } catch (e) {
+    // Ignore storage errors in restricted or private contexts
+  }
+}
+
+let currentLang = readSavedLang();
 let currentCategory = "ramen";
 
 function escapeHtml(value) {
@@ -1377,7 +1359,7 @@ function renderMenu() {
       : '';
 
     const image = item.img
-      ? '<div class="menu-img-wrap"><img src="' + escapeHtml(item.img) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async" onerror="this.outerHTML=\'<div class=&quot;no-img&quot;>🍜</div>\'"></div>'
+      ? '<div class="menu-img-wrap"><img src="' + escapeHtml(item.img) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async" onerror="this.parentElement.outerHTML=\'<div class=&quot;no-img&quot;>🍜</div>\'"></div>'
       : '<div class="no-img">' + escapeHtml(item.emoji || "🍜") + '</div>';
 
     const sub = item.sub
@@ -1405,11 +1387,12 @@ function setLanguage(lang) {
   }
 
   currentLang = lang;
-  localStorage.setItem("honoluLang", lang);
+  writeSavedLang(lang);
 
   document.querySelectorAll(".lang-btn").forEach(function(btn) {
-    btn.classList.toggle("active", btn.dataset.langBtn === lang);
-    btn.setAttribute("aria-pressed", btn.dataset.langBtn === lang ? "true" : "false");
+    const isActive = btn.dataset.langBtn === lang;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", isActive ? "true" : "false");
   });
 
   applyTranslations();
